@@ -23,9 +23,9 @@ POST http://127.0.0.1:8000/accounts/student/register/
 Content-Type: application/json
 
 {
-    "username":"student4",
-    "email":"student4@gmail.com",
-    "password":"student4@123",
+    "username":"student5",
+    "email":"student5@gmail.com",
+    "password":"student5@123",
     "phone":"111111111"
 }
 
@@ -79,7 +79,7 @@ Authorization: Basic Trainer1:Trainer1@123
 ###
 PUT   http://127.0.0.1:8000/accounts/trainer/profile/complete/
 Content-Type:  application/json
-Authorization: Token 81c0ceca1dbdb7390e37c525f5ca6e1d91b816ed
+Authorization: Token 88b255b0f18864023ab8c2e634420ad13198c32f
 
 {
   
@@ -113,4 +113,56 @@ Content-Type: application/json
 
 
 
-#-------------------------------------------------
+#----------------------------------------------------------
+#       Course 
+#----------------------------------------------------
+
+#get all courses of trainer
+###
+GET http://127.0.0.1:8000/course/course/list/
+Accept: application/json
+Authorization: Token 88b255b0f18864023ab8c2e634420ad13198c32f
+
+# create a course----------------------------------------------------------------------
+###
+POST http://127.0.0.1:8000/course/course/add/
+Content-Type: application/json
+Authorization: Token 88b255b0f18864023ab8c2e634420ad13198c32f
+
+{
+  "course_title":"Python-Testing"
+
+}
+
+# retrive a course------------------------------------------------------
+###
+GET http://127.0.0.1:8000/course/course/2/retrive/
+Accept: application/json
+Authorization: Token 88b255b0f18864023ab8c2e634420ad13198c32f
+
+# Update a course----------------------------------------------------------------------
+###
+PUT http://127.0.0.1:8000/course/course/2/updatedelete/
+Content-Type: application/json
+Authorization: Token 88b255b0f18864023ab8c2e634420ad13198c32f
+
+{
+  "course_title":"Python-Testing",
+  "short_description": "Learn Testing of project with python",
+  "detailed_description": "BeHappy"
+  
+
+}
+
+# retrive a course------------------------------------------------------
+###
+DELETE  http://127.0.0.1:8000/course/course/3/updatedelete/
+Accept: application/json
+Authorization: Token 88b255b0f18864023ab8c2e634420ad13198c32f
+
+
+
+#-----------------------------------------------------------------------------------
+#  Module 
+#----------------------------------------------------------------------------------------
+
