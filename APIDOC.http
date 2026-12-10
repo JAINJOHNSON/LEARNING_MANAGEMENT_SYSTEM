@@ -136,7 +136,7 @@ Authorization: Token 88b255b0f18864023ab8c2e634420ad13198c32f
 
 # retrive a course------------------------------------------------------
 ###
-GET http://127.0.0.1:8000/course/course/2/retrive/
+GET http://127.0.0.1:8000/course/course/1/retrive/
 Accept: application/json
 Authorization: Token 88b255b0f18864023ab8c2e634420ad13198c32f
 
@@ -166,3 +166,42 @@ Authorization: Token 88b255b0f18864023ab8c2e634420ad13198c32f
 #  Module 
 #----------------------------------------------------------------------------------------
 
+#create a module-----------------------
+###
+POST http://127.0.0.1:8000/topics/course/1/modules/
+Content-Type: application/json
+Authorization: Token 88b255b0f18864023ab8c2e634420ad13198c32f
+
+{
+  "module_title":"Hello Mister module 1 ",
+  "module_description":"module 1 of course 1"
+
+}
+
+
+# Retrive a module ----------------------------------
+###
+GET http://127.0.0.1:8000/topics/modules/1/
+Accept: application/json
+Authorization: Token 88b255b0f18864023ab8c2e634420ad13198c32f
+
+
+# update a module--------------------------------
+###
+PUT  http://127.0.0.1:8000/topics/modules/1/
+Content-Type:  application/json
+Authorization: Token 88b255b0f18864023ab8c2e634420ad13198c32f
+
+{
+  
+  "module_title": "Hello Mister module 1",
+  "module_description": "module 1 of course 1 haha"
+ 
+
+}
+
+# Destroy api-----------------------------------
+
+#===========================================================
+#       Lessons 
+#===============================================
